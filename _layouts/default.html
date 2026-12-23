@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,24 +12,27 @@
           theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         document.documentElement.dataset.theme = theme;
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
-  <title>{% if page.title and page.title != "" and page.title != "Home" %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <title>{% if page.title and page.title != "" and page.title != "Home" %}{{ page.title }} — {% endif %}{{ site.title }}
+  </title>
   <meta name="description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta name="theme-color" content="#f4ecdb">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-  <meta property="og:description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
+  <meta property="og:description"
+    content="{{ page.description | default: site.description | strip_newlines | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="apple-touch-icon" href="{{ '/assets/images/icon-512.png' | relative_url }}">
-  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="preload" href="{{ '/assets/fonts/JosefinSans-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/JosefinSans-Variable.woff2' | relative_url }}" as="font" type="font/woff2"
+    crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -38,18 +42,20 @@
       <div class="site-header__right">
         <nav class="site-nav" aria-label="Primary">
           {% assign current = page.url %}
-          <a href="{{ '/' | relative_url }}"{% if current == '/' %} aria-current="page"{% endif %}>Home</a>
-          <a href="{{ '/projects/' | relative_url }}"{% if current == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
-          <a href="{{ '/blog/' | relative_url }}"{% if current contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
-          <a href="{{ '/about/' | relative_url }}"{% if current == '/about/' %} aria-current="page"{% endif %}>About</a>
+          <a href="{{ '/' | relative_url }}" {% if current=='/' %} aria-current="page" {% endif %}>Home</a>
+          <a href="{{ '/about/' | relative_url }}" {% if current=='/about/' %} aria-current="page" {% endif %}>About</a>
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
-          <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5"/>
-            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"
+          title="Toggle color theme">
+          <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
           </svg>
-          <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+          <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
           </svg>
         </button>
       </div>
@@ -85,11 +91,12 @@
         root.dataset.theme = next;
         try {
           localStorage.setItem("theme", next);
-        } catch (e) {}
+        } catch (e) { }
         sync();
       });
       sync();
     })();
   </script>
 </body>
+
 </html>

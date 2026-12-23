@@ -7,25 +7,22 @@ layout: default
     <div class="hero__copy">
       <h1 class="hero__title">{{ site.title }}</h1>
       <p class="hero__lede">
-        Software engineer working in AI for life sciences. I build tools for
-        reading science, moving through the city, and understanding the systems
-        around us.
-      </p>
-      <p class="hero__links">
-        <a class="button" href="#projects">See projects</a>
-        <a class="button button--ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+        AI for Life Sciences | Caltech PhD + MIT SB
       </p>
     </div>
     <div class="hero__visual">
       <div class="hero__art hero__art--dna">
         <pre class="dna-art" id="hero-dna" aria-hidden="true"></pre>
-        <button class="motion-toggle" id="hero-motion-toggle" type="button" data-state="paused" aria-controls="hero-dna" aria-label="Play motion" title="Play motion">
-          <svg class="motion-toggle__pause" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-            <rect x="2.5" y="2" width="3" height="10" rx="0.8"/>
-            <rect x="8.5" y="2" width="3" height="10" rx="0.8"/>
+        <button class="motion-toggle" id="hero-motion-toggle" type="button" data-state="paused" aria-controls="hero-dna"
+          aria-label="Play motion" title="Play motion">
+          <svg class="motion-toggle__pause" width="13" height="13" viewBox="0 0 14 14" fill="currentColor"
+            aria-hidden="true">
+            <rect x="2.5" y="2" width="3" height="10" rx="0.8" />
+            <rect x="8.5" y="2" width="3" height="10" rx="0.8" />
           </svg>
-          <svg class="motion-toggle__play" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-            <path d="M3.2 2.1a.7.7 0 0 1 1.05-.6l7.1 4.9a.7.7 0 0 1 0 1.2l-7.1 4.9A.7.7 0 0 1 3.2 11.9Z"/>
+          <svg class="motion-toggle__play" width="13" height="13" viewBox="0 0 14 14" fill="currentColor"
+            aria-hidden="true">
+            <path d="M3.2 2.1a.7.7 0 0 1 1.05-.6l7.1 4.9a.7.7 0 0 1 0 1.2l-7.1 4.9A.7.7 0 0 1 3.2 11.9Z" />
           </svg>
         </button>
       </div>
@@ -128,53 +125,15 @@ layout: default
   })();
 </script>
 
+<!--
 <section class="section" id="about" aria-labelledby="about-heading">
   <div class="section__inner narrow">
-    <h2 id="about-heading">A little context</h2>
+    <h2 id="about-heading"></h2>
     <div class="about-grid">
       <p>
-        I'm a software engineer in San Francisco working in AI for life
-        sciences. I have a PhD in Medical Engineering from Caltech, where I
-        worked with Mikhail Shapiro and Julie Kornfield, and an SB in Physics
-        from MIT. Between MIT and Caltech, I was the first employee at a
-        materials science startup.
-      </p>
-      <p>
-        Outside of my day job, I like building small, careful software:
-        <a href="{{ '/blog/paper-reader/' | relative_url }}">Paper Reader</a> for
-        reading arXiv papers and
-        <a href="{{ '/blog/muni-trip-advisor/' | relative_url }}">Muni Trip Advisor</a>
-        for planning transit around San Francisco.
-        <a href="{{ '/about/' | relative_url }}">More about me &rarr;</a>
+
       </p>
     </div>
   </div>
 </section>
-
-<section class="section section--tinted" id="projects" aria-labelledby="projects-heading">
-  <div class="section__inner">
-    <div class="section__header">
-      <h2 id="projects-heading">Things I've been building</h2>
-      <a class="text-link" href="{{ '/projects/' | relative_url }}">All projects &rarr;</a>
-    </div>
-    <div class="project-grid">
-      {% for project in site.data.projects %}
-        {% include project-card.html project=project %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="writing-heading">
-  <div class="section__inner narrow">
-    <div class="section__header">
-      <h2 id="writing-heading">Recent writing</h2>
-      <a class="text-link" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
-    </div>
-    <ul class="post-list">
-      {% for post in site.posts limit:4 %}
-        {% include post-card.html post=post show_excerpt=true %}
-      {% endfor %}
-    </ul>
-  </div>
-</section>
+-->
