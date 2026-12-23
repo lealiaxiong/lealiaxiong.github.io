@@ -2,28 +2,179 @@
 layout: default
 ---
 
-{% if site.data.menu and site.paginate and site.paginate_path and paginator.page > 1 %}
-{% include menu.html %}
-{% elsif site.paginate and site.paginate_path and paginator.page > 1 %}
-{% include back-link.html %}
-{% else %}
-<header class="site-masthead">
-  {% include menu.html %}
-  {% if site.title %}
-  <h1 class="title">
-    {{ site.title }}
-  </h1>
-  {% endif %}
-  {% if site.title %}
-  <h2>
-    {{ site.description }}
-  </h2>
-  {% endif %}
-</header>
-{% endif %}
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <h1 class="hero__title">{{ site.title }}</h1>
+      <p class="hero__lede">
+        Software engineer working in AI for life sciences. I build tools for
+        reading science, moving through the city, and understanding the systems
+        around us.
+      </p>
+      <p class="hero__links">
+        <a class="button" href="#projects">See projects</a>
+        <a class="button button--ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      </p>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__art hero__art--dna">
+        <pre class="dna-art" id="hero-dna" aria-hidden="true"></pre>
+        <button class="motion-toggle" id="hero-motion-toggle" type="button" data-state="paused" aria-controls="hero-dna" aria-label="Play motion" title="Play motion">
+          <svg class="motion-toggle__pause" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+            <rect x="2.5" y="2" width="3" height="10" rx="0.8"/>
+            <rect x="8.5" y="2" width="3" height="10" rx="0.8"/>
+          </svg>
+          <svg class="motion-toggle__play" width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+            <path d="M3.2 2.1a.7.7 0 0 1 1.05-.6l7.1 4.9a.7.7 0 0 1 0 1.2l-7.1 4.9A.7.7 0 0 1 3.2 11.9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
 
-<main class="home" id="main" role="main" aria-label="Content">
+<script>
+  (function () {
+    var el = document.getElementById("hero-dna");
+    var button = document.getElementById("hero-motion-toggle");
+    if (!el) return;
 
+    var rows = 22;
+    var cols = 23;
+    var center = 11;
+    var amplitude = 6;
+    // B-DNA's strands are offset by about 140 degrees, not 180,
+    // which opens alternating major and minor grooves.
+    var strandOffset = 2.44;
+    // 2π / 10.5 ≈ 0.598 rad per base pair: ~10.5 base pairs per turn.
+    var step = 0.5984;
+    // One full turn every 35 seconds.
+    var speed = (Math.PI * 2) / 35;
+    var tickMs = 80;
 
+    function renderDna(phase) {
+      var html = "";
+      for (var r = 0; r < rows; r++) {
+        var t = r * step + phase;
+        var x1 = Math.round(center + amplitude * Math.sin(t));
+        var x2 = Math.round(center + amplitude * Math.sin(t + strandOffset));
+        var slope1 = Math.cos(t);
+        var slope2 = Math.cos(t + strandOffset);
+        var ch1 = slope1 > 0.35 ? "/" : slope1 < -0.35 ? "\\" : "|";
+        var ch2 = slope2 > 0.35 ? "/" : slope2 < -0.35 ? "\\" : "|";
+        var a = Math.min(x1, x2);
+        var b = Math.max(x1, x2);
+        var row = "";
+        for (var x = 0; x < cols; x++) {
+          if (x === x1 && x === x2) {
+            row += '<span class="dna-cross">+</span>';
+          } else if (x === x1) {
+            row += '<span class="dna-a">' + ch1 + "</span>";
+          } else if (x === x2) {
+            row += '<span class="dna-b">' + ch2 + "</span>";
+          } else if (x > a && x < b) {
+            var rung = (r + Math.round(phase * 3)) % 4 === 0 ? "=" : "-";
+            row += '<span class="dna-rung">' + rung + "</span>";
+          } else {
+            row += " ";
+          }
+        }
+        html += row + "\n";
+      }
+      el.innerHTML = html;
+    }
 
-</main>
+    var phase = 0;
+    var timer = null;
+    var playing = false;
+
+    renderDna(phase);
+
+    function setPlaying(next) {
+      playing = next;
+      if (button) {
+        button.dataset.state = playing ? "playing" : "paused";
+        var label = playing ? "Pause motion" : "Play motion";
+        button.setAttribute("aria-label", label);
+        button.setAttribute("title", label);
+      }
+      if (playing) {
+        if (!timer) {
+          timer = window.setInterval(function () {
+            phase += speed * (tickMs / 1000);
+            renderDna(phase);
+          }, tickMs);
+        }
+      } else if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (button) {
+      button.addEventListener("click", function () {
+        setPlaying(!playing);
+      });
+    }
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPlaying(!reduceMotion.matches);
+
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", function (event) {
+        if (event.matches && playing) setPlaying(false);
+      });
+    }
+  })();
+</script>
+
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="section__inner narrow">
+    <h2 id="about-heading">A little context</h2>
+    <div class="about-grid">
+      <p>
+        I'm a software engineer in San Francisco working in AI for life
+        sciences. I have a PhD in Medical Engineering from Caltech, where I
+        worked with Mikhail Shapiro and Julie Kornfield, and an SB in Physics
+        from MIT. Between MIT and Caltech, I was the first employee at a
+        materials science startup.
+      </p>
+      <p>
+        Outside of my day job, I like building small, careful software:
+        <a href="{{ '/blog/paper-reader/' | relative_url }}">Paper Reader</a> for
+        reading arXiv papers and
+        <a href="{{ '/blog/muni-trip-advisor/' | relative_url }}">Muni Trip Advisor</a>
+        for planning transit around San Francisco.
+        <a href="{{ '/about/' | relative_url }}">More about me &rarr;</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="projects" aria-labelledby="projects-heading">
+  <div class="section__inner">
+    <div class="section__header">
+      <h2 id="projects-heading">Things I've been building</h2>
+      <a class="text-link" href="{{ '/projects/' | relative_url }}">All projects &rarr;</a>
+    </div>
+    <div class="project-grid">
+      {% for project in site.data.projects %}
+        {% include project-card.html project=project %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="writing-heading">
+  <div class="section__inner narrow">
+    <div class="section__header">
+      <h2 id="writing-heading">Recent writing</h2>
+      <a class="text-link" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+    </div>
+    <ul class="post-list">
+      {% for post in site.posts limit:4 %}
+        {% include post-card.html post=post show_excerpt=true %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>

@@ -2,59 +2,19 @@
 layout: default
 ---
 
-{% if site.data.menu and site.paginate and site.paginate_path and paginator.page > 1 %}
-{% include menu.html %}
-{% elsif site.paginate and site.paginate_path and paginator.page > 1 %}
-{% include back-link.html %}
-{% else %}
-{% endif %}
+<div class="page page--wide">
+  <header class="page-header">
+    <h1>{{ page.title | default: "Writing" }}</h1>
+    {% if page.lede %}<p class="page-header__lede">{{ page.lede }}</p>{% endif %}
+  </header>
 
-<main class="home" id="main" role="main" aria-label="Content">
-
-  <h1 class="content-title divided">
-    {% if site.paginate and site.paginate_path and paginator.page > 1 %}
-    Page {{ paginator.page }}
-    {% else %}
-    Posts
-    {% endif %}
-  </h1>
-
-  {% if site.paginate and site.paginate_path %}
-
-  <ul class="post-list">
-    {% for post in paginator.posts %}
-    {% include post-list-item.html %}
-    {% endfor %}
-  </ul>
-
-  {% if paginator.total_pages > 1 %}
-
-  <div class="post-pagination">
-    {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl  }}" class="pagination-next btn">&lang;&nbsp;Older</a>
-    {% else %}
-    <span>&nbsp;</span>
-    {% endif %}
-    <span class="pagination-number">{{ paginator.page }} of {{ paginator.total_pages }}</span>
-    {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl }}"
-      class="pagination-previous btn">Newer&nbsp;&rang;</a>
-    {% else %}
-    <span>&nbsp;</span>
-    {% endif %}
-  </div>
-
-  {% endif %}
-
-  {% else %}
-
-  <ul class="post-list">
+  {% if site.posts.size > 0 %}
+  <ul class="post-list post-list--full">
     {% for post in site.posts %}
-    {% include post-list-item.html %}
+      {% include post-card.html post=post show_excerpt=true %}
     {% endfor %}
   </ul>
-
+  {% else %}
+  <p class="empty-state">No posts yet. New writing will show up here.</p>
   {% endif %}
-
-
-</main>
+</div>
